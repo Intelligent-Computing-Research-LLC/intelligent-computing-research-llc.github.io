@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelligent Computing Research LLC – AI research for wireless sensing</title>
+  <meta name="description" content="Intelligent Computing Research LLC is an early-stage AI research and software company in San Francisco, working on machine learning for Wi-Fi sensing and simulation.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="favicon.svg" alt="" width="28" height="28">Intelligent Computing Research</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#principles">Principles</a></li>
+          <li><a href="#company">Company</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="top">
+      <svg class="waves" viewBox="0 0 400 260" aria-hidden="true">
+        <path d="M0 60 C 50 20, 100 100, 150 60 S 250 20, 300 60 S 400 100, 450 60"/>
+        <path d="M0 100 C 50 60, 100 140, 150 100 S 250 60, 300 100 S 400 140, 450 100" opacity=".8"/>
+        <path d="M0 140 C 50 110, 100 170, 150 140 S 250 110, 300 140 S 400 170, 450 140" opacity=".6"/>
+        <path d="M0 180 C 50 160, 100 200, 150 180 S 250 160, 300 180 S 400 200, 450 180" opacity=".4"/>
+        <path d="M0 215 C 50 205, 100 225, 150 215 S 250 205, 300 215 S 400 225, 450 215" opacity=".25"/>
+      </svg>
+      <div class="wrap">
+        <p class="eyebrow">AI research &amp; software development</p>
+        <h1>Teaching machines to understand the world through radio signals.</h1>
+        <p class="lead">Intelligent Computing Research is an early-stage research company in San Francisco. We develop machine-learning methods that recognise human activity from ordinary Wi-Fi signals, and the simulation tools to test them, with a focus on making them work in rooms they have never seen.</p>
+        <div class="cta">
+          <a class="btn primary" href="#research">Our research</a>
+          <a class="btn ghost" href="#company">Get in touch</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="research">
+      <div class="wrap">
+        <h2>Research focus</h2>
+        <p class="intro">Wi-Fi devices measure how a radio channel changes as people move. That signal, the channel state information (CSI), can reveal activity without cameras or wearables. The open problem is that models trained in one room often fail in the next.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></div>
+            <h3>Machine learning for wireless sensing</h3>
+            <p>Activity recognition from Wi-Fi CSI: signal processing, robust features and learned models for commodity hardware.</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+            <h3>Cross-environment generalization</h3>
+            <p>Methods that keep working in rooms, layouts and noise conditions not seen during training, measured with leave-one-room-out evaluation.</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l3-3 3 2 4-5"/><path d="M8 21h8"/></svg></div>
+            <h3>Simulation</h3>
+            <p>Channel simulators with realistic hardware effects, such as gain control, interference and background motion, to stress-test methods before deployment.</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M13.5 6l-3 12"/></svg></div>
+            <h3>AI software systems</h3>
+            <p>Turning research prototypes into reliable, tested software: reproducible pipelines from raw signals to predictions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap split">
+        <div>
+          <h2>How we work</h2>
+          <p class="intro">Every result is meant to be reproducible: the code, the settings and the failure cases are recorded alongside the numbers.</p>
+        </div>
+        <ol class="steps">
+          <li><strong>Simulate first</strong><span>Model the radio channel and its imperfections, and build benchmarks that expose where methods break.</span></li>
+          <li><strong>Diagnose failures</strong><span>Look at which environments fail and why, rather than reporting only the average.</span></li>
+          <li><strong>Test on real hardware</strong><span>Validate on low-cost Wi-Fi devices in multiple rooms, with a written collection protocol.</span></li>
+          <li><strong>Report honestly</strong><span>Negative results and limitations are written up with the same care as positive ones.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="wrap split">
+        <div>
+          <h2>Principles</h2>
+          <p class="intro">Sensing people with radio signals has to respect them.</p>
+        </div>
+        <ul class="principles">
+          <li><strong>Privacy by design.</strong> <span>Recordings are made only with informed consent, store no names or identifying details, and stay on encrypted storage.</span></li>
+          <li><strong>Our own data and code.</strong> <span>We use our own code, data and equipment, or material we are licensed to use.</span></li>
+          <li><strong>Evidence over claims.</strong> <span>Statements about performance come with the evaluation protocol that produced them.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="company">
+      <div class="wrap split">
+        <div>
+          <h2>Company</h2>
+          <p class="intro">We are at an early stage and open to conversations about research collaboration and applied projects in wireless sensing.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://github.com/Intelligent-Computing-Research-LLC">GitHub</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <dt>Name</dt><dd>Intelligent Computing Research LLC</dd>
+          <dt>Founded</dt><dd>2026</dd>
+          <dt>Location</dt><dd>San Francisco, California</dd>
+          <dt>Founder</dt><dd>Jian Liu, Ph.D., AI Research Scientist</dd>
+          <dt>Activity</dt><dd>AI research and software development</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Intelligent Computing Research LLC</span>
+      <span>San Francisco, California</span>
+    </div>
+  </footer>
+</body>
+</html>
