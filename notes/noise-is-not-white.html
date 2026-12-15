@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When the noise is not white: gain control, bandwidth and sampling rate – Intelligent Computing Research LLC</title>
+  <meta name="description" content="Realistic receiver effects erase most of the gain from our noise-robust features. Automatic gain control is the worst offender, and it can only be undone at wider bandwidths.">
+  <link rel="canonical" href="https://intelligent-computing-research-llc.github.io/notes/noise-is-not-white.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28">Intelligent Computing Research</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../#research">Research</a></li>
+          <li><a href="../notes/">Notes</a></li>
+          <li><a href="../#progress">Progress</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="../#company">Company</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <a class="back" href="./">← All notes</a>
+      <p class="article-meta"><time datetime="2026-12-14">December 14, 2026</time><span class="tag">Simulation</span></p>
+      <h1>When the noise is not white: gain control, bandwidth and sampling rate</h1>
+      <p class="summary">Realistic receiver effects erase most of the gain from our noise-robust features. Automatic gain control is the worst offender, and it can only be undone at wider bandwidths.</p>
+<h2>More realistic noise</h2>
+      <p>Real Wi-Fi receivers are not ideal. We added four effects to the simulator. Their strengths are our estimates, not measured values:</p>
+      <ul>
+        <li><strong>Automatic gain control (AGC):</strong> the receiver occasionally changes its gain, scaling all subcarriers at once.</li>
+        <li><strong>Correlated noise:</strong> noise that is similar on neighbouring subcarriers.</li>
+        <li><strong>Interference:</strong> short bursts on single packets.</li>
+        <li><strong>Background motion:</strong> a fan or curtain moving slightly, even in an "empty" room.</li>
+      </ul>
+      <p>Each was compared with the white-noise case in the same 80 simulated rooms (paired comparison):</p>
+      <table>
+        <thead><tr><th>Added effect</th><th class="num">Unseen-room accuracy</th><th class="num">Change</th></tr></thead>
+        <tbody>
+          <tr><td>None (white noise only)</td><td class="num">0.984</td><td class="num">–</td></tr>
+          <tr><td>Interference</td><td class="num">0.961</td><td class="num">−0.023</td></tr>
+          <tr><td>Correlated noise</td><td class="num">0.952</td><td class="num">−0.032</td></tr>
+          <tr><td>Background motion</td><td class="num">0.928</td><td class="num">−0.057</td></tr>
+          <tr><td>Gain control</td><td class="num">0.908</td><td class="num">−0.077</td></tr>
+          <tr><td>All four</td><td class="num">0.879</td><td class="num">−0.105</td></tr>
+        </tbody>
+      </table>
+      <p>Gain control lowered accuracy in 79 of the 80 rooms. With all four effects, the cross-subcarrier features are only slightly better than the original ones (+0.015, borderline significant).</p>
+
+      <h2>Why gain control is hard to undo</h2>
+      <p>The obvious fix is to divide each packet by its overall level, which removes any gain change exactly. At 20 MHz bandwidth and 100 packets per second it did not help, and neither did a detector for sudden gain steps. Both removed the motion along with the gain:</p>
+      <ul>
+        <li><strong>Across frequency:</strong> within 20 MHz, a few metres of path difference shifts the phase between the person's reflection and the static paths by only a fraction of a cycle (about 0.2 cycles for 3 m). The person's movement therefore changes all subcarriers almost equally, just like a gain change.</li>
+        <li><strong>Over time:</strong> walking changes the signal between two packets 10 ms apart about as much as a gain step does.</li>
+      </ul>
+
+      <h2>Wider bandwidth and faster sampling</h2>
+      <p>Both explanations predict that more bandwidth or faster sampling should help. In the simulator, they did:</p>
+      <table>
+        <thead><tr><th>Bandwidth</th><th class="num">Cost of gain normalisation, no AGC</th><th class="num">Benefit with AGC</th></tr></thead>
+        <tbody>
+          <tr><td>20 MHz</td><td class="num">−0.095</td><td class="num">−0.019 (n.s.)</td></tr>
+          <tr><td>40 MHz</td><td class="num">−0.063</td><td class="num">+0.023</td></tr>
+          <tr><td>80 MHz</td><td class="num">−0.036</td><td class="num">+0.060</td></tr>
+        </tbody>
+      </table>
+      <p>At 400 packets per second, the gain-step detector stops mistaking walking for gain changes. With all four effects, the combination of 80 MHz, 400 packets per second and gain normalisation reached 0.964 in unseen rooms, against 0.879 for the original 20 MHz / 100 Hz setting. These two runs use different simulated rooms, so this comparison is not paired.</p>
+
+      <div class="callout"><p><strong>What this means for hardware.</strong> Capture at 40 MHz or wider where the hardware allows it, and check whether the receiver reports its gain. Both are on the checklist for our first real measurements. <strong>Limitations:</strong> the effect strengths are estimates, and the simulator uses 30 subcarriers at every bandwidth, while real hardware provides more at wider bandwidths.</p></div>
+
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Intelligent Computing Research LLC</span>
+      <span><a href="https://github.com/Intelligent-Computing-Research-LLC">GitHub</a> · San Francisco, California</span>
+    </div>
+  </footer>
+</body>
+</html>

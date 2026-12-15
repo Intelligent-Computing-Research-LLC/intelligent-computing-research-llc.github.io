@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Wi-Fi activity models fail in unfamiliar rooms – Intelligent Computing Research LLC</title>
+  <meta name="description" content="A simulated benchmark shows a model that is 98% accurate in rooms it knows dropping to 89% in new ones. The errors trace back to features that confuse noise with small movements.">
+  <link rel="canonical" href="https://intelligent-computing-research-llc.github.io/notes/unfamiliar-rooms.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28">Intelligent Computing Research</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../#research">Research</a></li>
+          <li><a href="../notes/">Notes</a></li>
+          <li><a href="../#progress">Progress</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="../#company">Company</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <a class="back" href="./">← All notes</a>
+      <p class="article-meta"><time datetime="2026-12-10">December 10, 2026</time><span class="tag">Simulation</span></p>
+      <h1>Why Wi-Fi activity models fail in unfamiliar rooms</h1>
+      <p class="summary">A simulated benchmark shows a model that is 98% accurate in rooms it knows dropping to 89% in new ones. The errors trace back to features that confuse noise with small movements.</p>
+<h2>The question</h2>
+      <p>Activity recognition from Wi-Fi channel state information (CSI) usually reports high accuracy, but often in the same rooms the model was trained in. We wanted to measure how much of that survives in a room the model has never seen, and understand the failures before collecting real data.</p>
+
+      <h2>Setup</h2>
+      <p>Our channel simulator generates rooms with random multipath (2–8 static reflection paths), a person whose reflection varies in strength, and a signal-to-noise ratio between 15 and 30 dB. Each room has three activities: <em>empty</em>, <em>walk</em> and <em>wave</em>. A random-forest classifier uses eight hand-crafted features of amplitude, phase and spectrum.</p>
+      <p>We compare two evaluations: mixing all rooms in training and testing (in-room), and holding each room out entirely (unseen room). Over 10 runs of 8 rooms each, that gives 80 unseen-room tests.</p>
+
+      <h2>What we found</h2>
+      <table>
+        <thead><tr><th>Evaluation</th><th class="num">Mean accuracy</th></tr></thead>
+        <tbody>
+          <tr><td>In-room (rooms seen in training)</td><td class="num">0.984</td></tr>
+          <tr><td>Unseen room</td><td class="num">0.888</td></tr>
+        </tbody>
+      </table>
+      <p>The median unseen room still scores 0.97, so most of the drop comes from a minority: 24 of the 80 unseen rooms fall below 0.9, and the worst to 0.33.</p>
+      <p>Those failures are almost all confusions between <em>empty</em> and <em>wave</em>, and their direction depends on the room's noise level:</p>
+      <ul>
+        <li>In <strong>noisy</strong> rooms, noise looks like a small movement, so empty rooms are classified as waving.</li>
+        <li>In <strong>quiet</strong> rooms, a wave can cause less fluctuation than the noise in other rooms did, so waving is classified as empty.</li>
+      </ul>
+      <p>The amplitude-fluctuation features mix receiver noise and small motion. The model learns a threshold that fits the noise levels of the training rooms, and it fails in rooms that are noisier or quieter.</p>
+
+      <h2>A fix that uses the structure across subcarriers</h2>
+      <p>A moving person changes all subcarriers together, while receiver noise is independent on each subcarrier. So we eigen-decompose the covariance of the amplitude across the 30 subcarriers: the median eigenvalue estimates the noise floor, and the largest one measures motion. Features built from this, such as motion-to-noise ratio, the share of variance in the first component and the spectrum of that component, no longer depend on the absolute noise level.</p>
+      <table>
+        <thead><tr><th>Features</th><th class="num">Unseen room</th><th class="num">Rooms below 0.9</th><th class="num">Worst room</th></tr></thead>
+        <tbody>
+          <tr><td>Original</td><td class="num">0.888</td><td class="num">24 / 80</td><td class="num">0.33</td></tr>
+          <tr><td>Cross-subcarrier</td><td class="num">0.984</td><td class="num">2 / 80</td><td class="num">0.68</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout"><p><strong>Limitation.</strong> In this simulator the noise is exactly white and independent across subcarriers, which is precisely what the new features assume. That makes this a best case. The <a href="noise-is-not-white.html">next note</a> tests it against more realistic noise.</p></div>
+
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Intelligent Computing Research LLC</span>
+      <span><a href="https://github.com/Intelligent-Computing-Research-LLC">GitHub</a> · San Francisco, California</span>
+    </div>
+  </footer>
+</body>
+</html>

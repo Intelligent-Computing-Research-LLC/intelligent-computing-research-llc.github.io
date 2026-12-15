@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collecting Wi-Fi sensing data responsibly – Intelligent Computing Research LLC</title>
+  <meta name="description" content="Our protocol for the first real multi-room dataset: what we measure, how sessions are structured, and the privacy rules that apply before anyone is recorded.">
+  <link rel="canonical" href="https://intelligent-computing-research-llc.github.io/notes/collecting-data-responsibly.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28">Intelligent Computing Research</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../#research">Research</a></li>
+          <li><a href="../notes/">Notes</a></li>
+          <li><a href="../#progress">Progress</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="../#company">Company</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <a class="back" href="./">← All notes</a>
+      <p class="article-meta"><time datetime="2026-12-15">December 15, 2026</time><span class="tag">Methods</span></p>
+      <h1>Collecting Wi-Fi sensing data responsibly</h1>
+      <p class="summary">Our protocol for the first real multi-room dataset: what we measure, how sessions are structured, and the privacy rules that apply before anyone is recorded.</p>
+<h2>Why a written protocol</h2>
+      <p>Simulation told us which recording settings matter most: bandwidth, packet rate, and reference recordings of the empty room. A written protocol makes sure real recordings capture these consistently, and that results from different rooms are comparable.</p>
+
+      <h2>The plan</h2>
+      <ul>
+        <li><strong>Hardware check first:</strong> confirm that the low-cost Wi-Fi boards deliver channel data at 40 MHz, measure the packet rate actually received, and check whether they report their gain.</li>
+        <li><strong>At least three rooms</strong>, each with two device placements, described only in generic terms ("office, about 4 × 5 m").</li>
+        <li><strong>Three activities</strong>, matching our simulator: empty room, walking, waving.</li>
+        <li><strong>Sessions</strong> of 60-second recordings in a pre-shuffled order, starting and ending with an empty-room reference to measure noise and drift.</li>
+        <li><strong>Quality checks</strong> after every session: packet rate, dropped packets and gaps. Recordings below the thresholds are redone.</li>
+        <li><strong>Evaluation:</strong> leave-one-room-out, matching the simulated benchmark, so real results can be compared with the simulator's predictions.</li>
+      </ul>
+
+      <h2>Privacy rules</h2>
+      <p>Wi-Fi channel data contains no images or sound, but it can reveal whether someone is present and what they are doing, and research has shown that movement patterns can help tell people apart. We therefore treat recordings of people as personal data:</p>
+      <ul>
+        <li>Recordings carry only a subject code, never a name or contact details. Our loader rejects metadata fields that look identifying.</li>
+        <li>Rooms are described generically: no addresses and no photos.</li>
+        <li>Raw data stays on encrypted storage, never in a code repository, and is deleted after a fixed retention period.</li>
+        <li>Participants can withdraw at any time and have their recordings deleted.</li>
+      </ul>
+      <div class="callout"><p>The first round of recordings involves only the company's founder. Before anyone else takes part, the consent form and data-handling rules will be reviewed by someone qualified.</p></div>
+
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Intelligent Computing Research LLC</span>
+      <span><a href="https://github.com/Intelligent-Computing-Research-LLC">GitHub</a> · San Francisco, California</span>
+    </div>
+  </footer>
+</body>
+</html>

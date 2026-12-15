@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research notes – Intelligent Computing Research LLC</title>
+  <meta name="description" content="Research notes on Wi-Fi sensing and machine learning.">
+  <link rel="canonical" href="https://intelligent-computing-research-llc.github.io/notes/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28">Intelligent Computing Research</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../#research">Research</a></li>
+          <li><a href="../notes/">Notes</a></li>
+          <li><a href="../#progress">Progress</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="../#company">Company</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article">
+      <p class="eyebrow">Research notes</p>
+      <h1>Notes from our research</h1>
+      <p class="summary">Short write-ups of what we tried, what worked, what did not, and why. Results marked <em>Simulation</em> come from our channel simulator, not from real measurements.</p>
+      <div class="notes-list">
+<a class="card" href="../notes/two-bugs.html">
+  <p class="meta"><time datetime="2026-12-15">December 15, 2026</time><span class="tag">Methods</span></p>
+  <h3>Two bugs that changed our numbers</h3>
+  <p>A shared random-number stream made some comparisons unfair, and interpolating raw CSI quietly damaged the signal. How we found them, and what changed.</p>
+  <span class="more">Read the note →</span>
+</a>
+<a class="card" href="../notes/collecting-data-responsibly.html">
+  <p class="meta"><time datetime="2026-12-15">December 15, 2026</time><span class="tag">Methods</span></p>
+  <h3>Collecting Wi-Fi sensing data responsibly</h3>
+  <p>Our protocol for the first real multi-room dataset: what we measure, how sessions are structured, and the privacy rules that apply before anyone is recorded.</p>
+  <span class="more">Read the note →</span>
+</a>
+<a class="card" href="../notes/noise-is-not-white.html">
+  <p class="meta"><time datetime="2026-12-14">December 14, 2026</time><span class="tag">Simulation</span></p>
+  <h3>When the noise is not white: gain control, bandwidth and sampling rate</h3>
+  <p>Realistic receiver effects erase most of the gain from our noise-robust features. Automatic gain control is the worst offender, and it can only be undone at wider bandwidths.</p>
+  <span class="more">Read the note →</span>
+</a>
+<a class="card" href="../notes/unfamiliar-rooms.html">
+  <p class="meta"><time datetime="2026-12-10">December 10, 2026</time><span class="tag">Simulation</span></p>
+  <h3>Why Wi-Fi activity models fail in unfamiliar rooms</h3>
+  <p>A simulated benchmark shows a model that is 98% accurate in rooms it knows dropping to 89% in new ones. The errors trace back to features that confuse noise with small movements.</p>
+  <span class="more">Read the note →</span>
+</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Intelligent Computing Research LLC</span>
+      <span><a href="https://github.com/Intelligent-Computing-Research-LLC">GitHub</a> · San Francisco, California</span>
+    </div>
+  </footer>
+</body>
+</html>

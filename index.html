@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Intelligent Computing Research LLC – AI research for wireless sensing</title>
   <meta name="description" content="Intelligent Computing Research LLC is an early-stage AI research and software company in San Francisco, working on machine learning for Wi-Fi sensing and simulation.">
+  <link rel="canonical" href="https://intelligent-computing-research-llc.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,13 +14,14 @@
 
   <header class="site">
     <div class="wrap">
-      <a class="brand" href="#top"><img src="favicon.svg" alt="" width="28" height="28">Intelligent Computing Research</a>
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Intelligent Computing Research</a>
       <nav aria-label="Main">
         <ul>
-          <li><a href="#research">Research</a></li>
-          <li><a href="#approach">Approach</a></li>
-          <li><a href="#principles">Principles</a></li>
-          <li><a href="#company">Company</a></li>
+          <li><a href="./#research">Research</a></li>
+          <li><a href="notes/">Notes</a></li>
+          <li><a href="./#progress">Progress</a></li>
+          <li><a href="./#faq">FAQ</a></li>
+          <li><a href="./#company">Company</a></li>
         </ul>
       </nav>
     </div>
@@ -40,7 +42,7 @@
         <p class="lead">Intelligent Computing Research is an early-stage research company in San Francisco. We develop machine-learning methods that recognise human activity from ordinary Wi-Fi signals, and the simulation tools to test them, with a focus on making them work in rooms they have never seen.</p>
         <div class="cta">
           <a class="btn primary" href="#research">Our research</a>
-          <a class="btn ghost" href="#company">Get in touch</a>
+          <a class="btn ghost" href="notes/">Read our notes</a>
         </div>
       </div>
     </div>
@@ -103,6 +105,83 @@
       </div>
     </section>
 
+    <section id="progress">
+      <div class="wrap split">
+        <div>
+          <h2>Progress</h2>
+          <p class="intro">Where the research stands. Filled dots are done; open dots are planned.</p>
+        </div>
+        <ol class="timeline">
+          <li><span class="when">November 2026</span><strong>Company founded</strong><span>Intelligent Computing Research LLC is formed in San Francisco to do AI research and software development.</span></li>
+          <li><span class="when">December 2026</span><strong>Cross-environment benchmark</strong><span>A channel simulator and leave-one-room-out benchmark that shows how activity models degrade in unfamiliar rooms, and why.</span></li>
+          <li><span class="when">December 2026</span><strong>Noise-robust features and realistic impairments</strong><span>Features that separate motion from noise across subcarriers, tested against gain control, interference and background motion.</span></li>
+          <li><span class="when">December 2026</span><strong>Data collection protocol</strong><span>A written protocol, privacy rules and tooling for the first real multi-room dataset.</span></li>
+          <li class="planned"><span class="when">Early 2027 (planned)</span><strong>First real measurements</strong><span>Low-cost Wi-Fi hardware set up and checked; first multi-room recordings.</span></li>
+          <li class="planned"><span class="when">2027 (planned)</span><strong>Adapting to new rooms</strong><span>Methods that adapt to a new room with little or no labelled data, evaluated on real data.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="notes">
+      <div class="wrap">
+        <h2>Latest notes</h2>
+        <p class="intro">Short write-ups of what we tried and what we learned, including what did not work. <a href="notes/">All notes →</a></p>
+        <div class="grid">
+<a class="card" href="notes/two-bugs.html">
+  <p class="meta"><time datetime="2026-12-15">December 15, 2026</time><span class="tag">Methods</span></p>
+  <h3>Two bugs that changed our numbers</h3>
+  <p>A shared random-number stream made some comparisons unfair, and interpolating raw CSI quietly damaged the signal. How we found them, and what changed.</p>
+  <span class="more">Read the note →</span>
+</a>
+<a class="card" href="notes/collecting-data-responsibly.html">
+  <p class="meta"><time datetime="2026-12-15">December 15, 2026</time><span class="tag">Methods</span></p>
+  <h3>Collecting Wi-Fi sensing data responsibly</h3>
+  <p>Our protocol for the first real multi-room dataset: what we measure, how sessions are structured, and the privacy rules that apply before anyone is recorded.</p>
+  <span class="more">Read the note →</span>
+</a>
+<a class="card" href="notes/noise-is-not-white.html">
+  <p class="meta"><time datetime="2026-12-14">December 14, 2026</time><span class="tag">Simulation</span></p>
+  <h3>When the noise is not white: gain control, bandwidth and sampling rate</h3>
+  <p>Realistic receiver effects erase most of the gain from our noise-robust features. Automatic gain control is the worst offender, and it can only be undone at wider bandwidths.</p>
+  <span class="more">Read the note →</span>
+</a>
+<a class="card" href="notes/unfamiliar-rooms.html">
+  <p class="meta"><time datetime="2026-12-10">December 10, 2026</time><span class="tag">Simulation</span></p>
+  <h3>Why Wi-Fi activity models fail in unfamiliar rooms</h3>
+  <p>A simulated benchmark shows a model that is 98% accurate in rooms it knows dropping to 89% in new ones. The errors trace back to features that confuse noise with small movements.</p>
+  <span class="more">Read the note →</span>
+</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <p class="intro">Common questions about Wi-Fi sensing and about the company.</p>
+        <details>
+          <summary>What is Wi-Fi sensing?</summary>
+          <p>Wi-Fi devices constantly estimate how the radio channel between them behaves, so that they can decode data. This estimate, the channel state information (CSI), changes when people move, because their bodies reflect and block radio waves. Machine learning can learn to recognise activities from those changes.</p>
+        </details>
+        <details>
+          <summary>Does it use cameras or microphones?</summary>
+          <p>No. The only input is the radio channel measured by ordinary Wi-Fi devices. That is one of its attractions, but it can still reveal presence and activity, so we treat recordings of people as personal data.</p>
+        </details>
+        <details>
+          <summary>Why is a new room a problem?</summary>
+          <p>Every room reflects radio waves differently: walls, furniture and device placement change the signal more than a person does. A model can learn the room instead of the activity, and then fail somewhere else. Our research focuses on measuring and reducing that gap.</p>
+        </details>
+        <details>
+          <summary>Are your results based on real measurements?</summary>
+          <p>Not yet. Our results so far come from a channel simulator and are labelled as such. Real multi-room measurements are the next step; the protocol is written and the tooling is tested.</p>
+        </details>
+        <details>
+          <summary>Do you sell products?</summary>
+          <p>Not at this stage. We are an early-stage research company and are open to conversations about research collaboration and applied projects in wireless sensing.</p>
+        </details>
+      </div>
+    </section>
+
     <section id="company">
       <div class="wrap split">
         <div>
@@ -121,12 +200,14 @@
         </dl>
       </div>
     </section>
+  
+
   </main>
 
   <footer>
     <div class="wrap">
       <span>© 2026 Intelligent Computing Research LLC</span>
-      <span>San Francisco, California</span>
+      <span><a href="https://github.com/Intelligent-Computing-Research-LLC">GitHub</a> · San Francisco, California</span>
     </div>
   </footer>
 </body>

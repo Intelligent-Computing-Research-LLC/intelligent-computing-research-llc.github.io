@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two bugs that changed our numbers – Intelligent Computing Research LLC</title>
+  <meta name="description" content="A shared random-number stream made some comparisons unfair, and interpolating raw CSI quietly damaged the signal. How we found them, and what changed.">
+  <link rel="canonical" href="https://intelligent-computing-research-llc.github.io/notes/two-bugs.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28">Intelligent Computing Research</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../#research">Research</a></li>
+          <li><a href="../notes/">Notes</a></li>
+          <li><a href="../#progress">Progress</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="../#company">Company</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <a class="back" href="./">← All notes</a>
+      <p class="article-meta"><time datetime="2026-12-15">December 15, 2026</time><span class="tag">Methods</span></p>
+      <h1>Two bugs that changed our numbers</h1>
+      <p class="summary">A shared random-number stream made some comparisons unfair, and interpolating raw CSI quietly damaged the signal. How we found them, and what changed.</p>
+<p>Mistakes in evaluation code are easy to make and hard to see, because the numbers still look plausible. Here are two we found in our own pipeline this month.</p>
+
+      <h2>1. Comparisons that were not comparing the same rooms</h2>
+      <p>To test how different noise effects hurt accuracy, we generated the same simulated rooms with and without each effect, or thought we did. While investigating one room that failed badly, we noticed that, for the same random seed, rooms 2 to 8 differed between noise settings. The noise effects drew from the same random-number stream as the room generator, so adding an effect changed every room generated after the first.</p>
+      <p>Averages over 80 random rooms are still estimates of the effect, but noisier ones, and any room-by-room comparison across noise settings was invalid. We gave the noise effects their own random stream, added tests that check the rooms are now identical, and re-ran all 36 affected runs as paired comparisons.</p>
+      <ul>
+        <li>One setting draws no extra random numbers, so its results had to stay exactly the same. They did, which checks the fix.</li>
+        <li>Other results moved by up to 0.04. The main conclusions held, but the benefit of wide bandwidth had been <em>underestimated</em>: one headline number went from 0.922 to 0.964.</li>
+      </ul>
+
+      <h2>2. Interpolation that damaged the signal</h2>
+      <p>Real Wi-Fi packets do not arrive at perfectly regular times, so our dataset loader puts them on a regular time grid. The first version interpolated the complex CSI values between neighbouring packets. That is a mistake for this kind of data: every packet carries a random phase offset from the radio hardware, and averaging two packets with unrelated phases distorts the amplitude.</p>
+      <p>We found it by running the full pipeline on simulated data written in the same file format as real captures. Accuracy in rooms the model had already seen fell to 0.65, where 0.99 was expected. Taking the nearest real packet instead of interpolating restored it, and a test now checks that resampling never mixes packets.</p>
+
+      <h2>What we changed in how we work</h2>
+      <ul>
+        <li><strong>Pair comparisons explicitly.</strong> Our comparison script matches results room by room and warns when the rooms differ.</li>
+        <li><strong>Test end to end on data in the real format</strong> before real data arrives.</li>
+        <li><strong>Keep recordings together when evaluating.</strong> Windows cut from one recording are very similar, so they must not appear in both training and test data, or in-room accuracy will be overstated.</li>
+        <li><strong>Keep the record.</strong> The original numbers stay in our experiment log, marked as superseded, next to the corrected ones.</li>
+      </ul>
+
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Intelligent Computing Research LLC</span>
+      <span><a href="https://github.com/Intelligent-Computing-Research-LLC">GitHub</a> · San Francisco, California</span>
+    </div>
+  </footer>
+</body>
+</html>
