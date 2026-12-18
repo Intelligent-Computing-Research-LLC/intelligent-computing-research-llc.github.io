@@ -116,8 +116,9 @@
           <li><span class="when">December 2026</span><strong>Cross-environment benchmark</strong><span>A channel simulator and leave-one-room-out benchmark that shows how activity models degrade in unfamiliar rooms, and why.</span></li>
           <li><span class="when">December 2026</span><strong>Noise-robust features and realistic impairments</strong><span>Features that separate motion from noise across subcarriers, tested against gain control, interference and background motion.</span></li>
           <li><span class="when">December 2026</span><strong>Data collection protocol</strong><span>A written protocol, privacy rules and tooling for the first real multi-room dataset.</span></li>
+          <li><span class="when">December 2026</span><strong>Adapting to new rooms, in simulation</strong><span>Calibration, fine-tuning and domain-adversarial methods compared on 80 simulated rooms; a short labelled calibration works best.</span></li>
           <li class="planned"><span class="when">Early 2027 (planned)</span><strong>First real measurements</strong><span>Low-cost Wi-Fi hardware set up and checked; first multi-room recordings.</span></li>
-          <li class="planned"><span class="when">2027 (planned)</span><strong>Adapting to new rooms</strong><span>Methods that adapt to a new room with little or no labelled data, evaluated on real data.</span></li>
+          <li class="planned"><span class="when">2027 (planned)</span><strong>Adapting to new rooms, on real data</strong><span>The adaptation methods tested in simulation, evaluated on real multi-room recordings.</span></li>
         </ol>
       </div>
     </section>
@@ -127,6 +128,12 @@
         <h2>Latest notes</h2>
         <p class="intro">Short write-ups of what we tried and what we learned, including what did not work. <a href="notes/">All notes →</a></p>
         <div class="grid">
+<a class="card" href="notes/adapting-to-a-new-room.html">
+  <p class="meta"><time datetime="2026-12-17">December 17, 2026</time><span class="tag">Research</span></p>
+  <h3>Adapting to a new room: what helped, and what did not</h3>
+  <p>In simulation, twenty seconds of labelled data per activity from the new room beat every method that uses no labels. A spectrogram CNN gained most from it; domain-adversarial training gained nothing.</p>
+  <span class="more">Read the note →</span>
+</a>
 <a class="card" href="notes/two-bugs.html">
   <p class="meta"><time datetime="2026-12-15">December 15, 2026</time><span class="tag">Methods</span></p>
   <h3>Two bugs that changed our numbers</h3>
@@ -143,12 +150,6 @@
   <p class="meta"><time datetime="2026-12-14">December 14, 2026</time><span class="tag">Simulation</span></p>
   <h3>When the noise is not white: gain control, bandwidth and sampling rate</h3>
   <p>Realistic receiver effects erase most of the gain from our noise-robust features. Automatic gain control is the worst offender, and it can only be undone at wider bandwidths.</p>
-  <span class="more">Read the note →</span>
-</a>
-<a class="card" href="notes/unfamiliar-rooms.html">
-  <p class="meta"><time datetime="2026-12-10">December 10, 2026</time><span class="tag">Simulation</span></p>
-  <h3>Why Wi-Fi activity models fail in unfamiliar rooms</h3>
-  <p>A simulated benchmark shows a model that is 98% accurate in rooms it knows dropping to 89% in new ones. The errors trace back to features that confuse noise with small movements.</p>
   <span class="more">Read the note →</span>
 </a>
         </div>

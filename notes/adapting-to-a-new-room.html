@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adapting to a new room: what helped, and what did not – Intelligent Computing Research LLC</title>
+  <meta name="description" content="In simulation, twenty seconds of labelled data per activity from the new room beat every method that uses no labels. A spectrogram CNN gained most from it; domain-adversarial training gained nothing.">
+  <link rel="canonical" href="https://intelligent-computing-research-llc.github.io/notes/adapting-to-a-new-room.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28">Intelligent Computing Research</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../#research">Research</a></li>
+          <li><a href="../notes/">Notes</a></li>
+          <li><a href="../#progress">Progress</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="../#company">Company</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <a class="back" href="./">← All notes</a>
+      <p class="article-meta"><time datetime="2026-12-17">December 17, 2026</time><span class="tag">Research</span></p>
+      <h1>Adapting to a new room: what helped, and what did not</h1>
+      <p class="summary">In simulation, twenty seconds of labelled data per activity from the new room beat every method that uses no labels. A spectrogram CNN gained most from it; domain-adversarial training gained nothing.</p>
+<p>A Wi-Fi activity model trained in some rooms loses accuracy in a room it has not seen. This week we tested ways to adapt a model to a new room, all on simulated data. Every method was tested on the same 80 unseen rooms and the same test windows, so results compare room by room.</p>
+
+      <h2>The setting</h2>
+      <p>Three activities (empty room, walking, waving), realistic receiver impairments (gain jumps, correlated noise, interference bursts, a moving fan or curtain), and a typical 20 MHz Wi-Fi channel. Without adaptation, our best hand-crafted features reach 0.879 accuracy in unseen rooms, and 31 of the 80 rooms fall below 0.9.</p>
+
+      <h2>A short calibration session works best</h2>
+      <p>The most useful thing was a little labelled data from the new room: 10 windows per activity, about 20 seconds of each. How much it helped depended on the model:</p>
+      <ul>
+        <li>a random forest trained with those windows: 0.890;</li>
+        <li>a small neural network pre-trained on the other rooms, then fine-tuned on those windows: 0.903;</li>
+        <li>a small convolutional network on spectrograms (time–frequency images of the signal), fine-tuned the same way: <strong>0.935</strong>, better than the forest in 72 of 80 rooms.</li>
+      </ul>
+      <p>With a wider 80 MHz channel and faster sampling, the fine-tuned network reached 0.991, with no room below 0.9. A network trained only on the new room's 30 windows did much worse (0.74), so experience from other rooms matters.</p>
+
+      <h2>Methods without labels did not help</h2>
+      <ul>
+        <li><strong>Per-room normalisation</strong> works when the calibration data covers all activities equally. With a realistic mix, where the room is mostly empty, it made accuracy worse in every setting.</li>
+        <li><strong>Domain-adversarial training</strong> (teaching the network features that cannot tell rooms apart, using unlabelled data from the new room) gave no significant gain, first on hand-crafted features and then on spectrograms. With mostly-empty unlabelled data it hurt (−0.034). We fixed its settings in advance rather than tuning them on test rooms, which no real deployment could do.</li>
+      </ul>
+
+      <h2>Why the network fails in a few rooms</h2>
+      <p>Without calibration, the spectrogram network matches the hand-crafted features in most rooms but collapses in a few. On noise-free data it scored between 0.40 and 0.68 in four rooms. In those rooms it labels walking and waving as an empty room. There, motion makes the signal only 0.4–2 dB stronger than an empty room, and the signal is about as strong as in an empty room elsewhere. Rooms with an equally weak signal, but at other levels, were classified well.</p>
+      <p>We tried three changes to the network's input:</p>
+      <ul>
+        <li>removing each window's overall level, so the network sees only the shape of the spectrogram. Chosen after seeing the failing rooms, so treat it with caution. It helped on noise-free data (0.963 → 0.979) and fixed two of the four collapsed rooms, but made no difference with impairments;</li>
+        <li>giving the network more signal components. No help, slightly worse;</li>
+        <li>adding the phase of the signal. Worse (up to −0.038). The weak motion is just as weak in the phase.</li>
+      </ul>
+      <p>Calibration repairs most of these rooms anyway: after fine-tuning, the worst room went from 0.40 to 0.87.</p>
+
+      <h2>What this means for our measurements</h2>
+      <p>Our data collection protocol will include a short labelled calibration in each new room. Wider channels help more than any adaptation method, so the hardware choice matters. All of this is simulation: the next test is whether it holds on real recordings.</p>
+
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Intelligent Computing Research LLC</span>
+      <span><a href="https://github.com/Intelligent-Computing-Research-LLC">GitHub</a> · San Francisco, California</span>
+    </div>
+  </footer>
+</body>
+</html>
